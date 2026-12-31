@@ -32,6 +32,7 @@ package com.neethu.corelib
  *   (docs/skybox.md); `null` (default) keeps the [backgroundColor] solid
  *   backdrop. Runtime switching goes through [AvatarController.setSkybox].
  * @property backgroundColor RGBA background color (range 0.0–1.0 each).
+ * @property transparentBackground Render over the host window with an alpha surface and no skybox.
  * @property enableTouch Whether the user can rotate/pan the model by touch.
  * @property enableSpringBone Whether to enable spring bone physics for hair/clothing dynamics.
  * @property renderSettings Initial PBR render quality settings. Later changes
@@ -49,6 +50,8 @@ data class AvatarConfig(
     /** XR 调优(七轮b):弹簧碰撞体开关(失稳 A/B 用,见 VrmSpringBoneManager)。 */
     val springCollidersEnabled: Boolean = true,
     val renderSettings: AvatarRenderSettings = AvatarRenderSettings(),
+    /** Render the avatar over the host window instead of drawing an opaque backdrop. */
+    val transparentBackground: Boolean = false,
 ) {
     companion object {
         /**
@@ -70,6 +73,7 @@ data class AvatarConfig(
         return iblPath == other.iblPath &&
                 skyboxPath == other.skyboxPath &&
                 backgroundColor.contentEquals(other.backgroundColor) &&
+                transparentBackground == other.transparentBackground &&
                 enableSpringBone == other.enableSpringBone &&
                 enableTouch == other.enableTouch &&
                 renderSettings == other.renderSettings
@@ -79,6 +83,7 @@ data class AvatarConfig(
         var result = iblPath?.hashCode() ?: 0
         result = 31 * result + (skyboxPath?.hashCode() ?: 0)
         result = 31 * result + backgroundColor.contentHashCode()
+        result = 31 * result + transparentBackground.hashCode()
         result = 31 * result + enableTouch.hashCode()
         result = 31 * result + enableSpringBone.hashCode()
         result = 31 * result + renderSettings.hashCode()
