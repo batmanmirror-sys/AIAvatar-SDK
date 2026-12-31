@@ -229,7 +229,7 @@ internal class SoulLinkRenderer(
     /** 手机默认景深对焦的原实现体（[phoneCameraPoseSource] 委托目标;调用方
      *  保留 settings.depthOfFieldEnabled 外层闸）。 */
     private fun applyDepthOfFieldFocusViaCamera() {
-        val eye = DoubleArray(3)
+        val eye = FloatArray(3)
         modelViewer.camera.getPosition(eye)
         val dx = eye[0].toFloat() - MODEL_CENTER[0]
         val dy = eye[1].toFloat() - MODEL_CENTER[1]
