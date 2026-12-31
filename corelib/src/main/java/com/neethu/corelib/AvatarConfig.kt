@@ -42,6 +42,8 @@ data class AvatarConfig(
     val iblPath: String? = null,
     val skyboxPath: String? = null,
     val backgroundColor: FloatArray = floatArrayOf(0.2f, 0.2f, 0.25f, 1.0f),
+    /** Render the avatar over the host window instead of drawing an opaque backdrop. */
+    val transparentBackground: Boolean = false,
     val enableTouch: Boolean = true,
     val enableSpringBone: Boolean = true,
     /** XR 调优(七轮b):弹簧子步目标 Hz(见 VrmSpringBoneManager.substepTargetHz)。 */
@@ -70,6 +72,7 @@ data class AvatarConfig(
         return iblPath == other.iblPath &&
                 skyboxPath == other.skyboxPath &&
                 backgroundColor.contentEquals(other.backgroundColor) &&
+                transparentBackground == other.transparentBackground &&
                 enableSpringBone == other.enableSpringBone &&
                 enableTouch == other.enableTouch &&
                 renderSettings == other.renderSettings
@@ -79,6 +82,7 @@ data class AvatarConfig(
         var result = iblPath?.hashCode() ?: 0
         result = 31 * result + (skyboxPath?.hashCode() ?: 0)
         result = 31 * result + backgroundColor.contentHashCode()
+        result = 31 * result + transparentBackground.hashCode()
         result = 31 * result + enableTouch.hashCode()
         result = 31 * result + enableSpringBone.hashCode()
         result = 31 * result + renderSettings.hashCode()
