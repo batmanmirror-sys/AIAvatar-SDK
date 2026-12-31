@@ -814,7 +814,7 @@ internal class Stage(
             }
         )
         if (settings.depthOfFieldEnabled) {
-            val eye = DoubleArray(3)
+            val eye = FloatArray(3)
             modelViewer.camera.getPosition(eye)
             val dx = eye[0].toFloat() - MODEL_CENTER[0]
             val dy = eye[1].toFloat() - MODEL_CENTER[1]
