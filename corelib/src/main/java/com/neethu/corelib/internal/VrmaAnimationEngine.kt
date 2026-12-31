@@ -276,6 +276,16 @@ internal class VrmaAnimationEngine(
      */
     fun setIdleAnimation(animation: VrmaParser.VrmaAnimation?) {
         val showingIdle = isPlaying && idleTakeover && overlay == null
+        if (animation != null) {
+            val requestedBones = animation.humanoidTracks.map { it.boneName }.toSet()
+            val matchedBones = requestedBones.filter { boneEntityMap.containsKey(it) }.toSet()
+            val unmatchedBones = requestedBones - matchedBones
+            val rotationTracks = animation.humanoidTracks.count { it.path == "rotation" }
+            val translationTracks = animation.humanoidTracks.count { it.path == "translation" }
+            Log.i(TAG, "Idle rig compatibility: duration=${animation.duration}s, tracks=${animation.humanoidTracks.size}, rotation=$rotationTracks, translation=$translationTracks, matchedBones=${matchedBones.size}/${requestedBones.size}, unmatched=${unmatchedBones.sorted()}")
+        } else {
+            Log.i(TAG, "Idle animation cleared.")
+        }
         idleAnimation = animation
         when {
             animation == null -> {
