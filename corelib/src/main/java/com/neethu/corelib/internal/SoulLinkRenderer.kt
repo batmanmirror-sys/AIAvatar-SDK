@@ -1537,7 +1537,7 @@ internal class SoulLinkRenderer(
             // Bloom
             view.setBloomOptions(
                 View.BloomOptions().apply {
-                    enabled = settings.bloomEnabled
+                    enabled = settings.bloomEnabled && !config.transparentBackground
                     strength = settings.bloomStrength.coerceIn(0f, 0.5f)
                     quality = View.QualityLevel.MEDIUM
                 }
