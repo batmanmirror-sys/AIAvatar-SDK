@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.neethu.corelib"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 29
