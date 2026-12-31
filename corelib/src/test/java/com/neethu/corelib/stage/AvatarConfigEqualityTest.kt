@@ -6,6 +6,11 @@ import org.junit.Test
 
 class AvatarConfigEqualityTest {
     @Test
+    fun `transparent background participates in config equality`() {
+        assertTrue(AvatarConfig() != AvatarConfig(transparentBackground = true))
+    }
+
+    @Test
     fun `two default configs are equal`() {
         val a = AvatarConfig()
         val b = AvatarConfig()
