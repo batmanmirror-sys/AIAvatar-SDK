@@ -16,6 +16,7 @@ import com.google.android.filament.EntityManager
 import com.google.android.filament.LightManager
 import com.google.android.filament.Scene
 import com.google.android.filament.RenderableManager
+import com.google.android.filament.Renderer
 import com.google.android.filament.ToneMapper
 import com.google.android.filament.View
 import com.google.android.filament.android.UiHelper
@@ -164,16 +165,21 @@ internal class SoulLinkRenderer(
     // SwapChain、cameraManipulator/gestureDetector 保持未初始化——render()/
     // onTouchEvent 不可调，renderFrame 由 XR 渲染层用 modelViewer.renderer
     // 照常渲），engine.destroy() 归 XR 宿主（XrAvatarMount 销毁序）。
+    // UiHelper opacity must be configured before ModelViewer attaches it to the SurfaceView.
+    private val uiHelper: UiHelper = UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK).apply {
+        if (config.transparentBackground) setOpaque(false)
+    }
+
     private var modelViewer: ModelViewer = if (xrMode) {
         ModelViewer(
             injectedEngine ?: Engine.create(),
-            UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK),
+            uiHelper,
         )
     } else {
         ModelViewer(
             surfaceView,
             injectedEngine ?: Engine.create(),
-            UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK),
+            uiHelper,
             cameraManipulator
         )
     }
@@ -1058,6 +1064,14 @@ internal class SoulLinkRenderer(
     }
 
     init {
+        if (config.transparentBackground) {
+            modelViewer.view.blendMode = View.BlendMode.TRANSLUCENT
+            modelViewer.renderer.clearOptions = Renderer.ClearOptions().apply {
+                setClearColor(0.0, 0.0, 0.0, 0.0)
+                clear = true
+                discard = false
+            }
+        }
         setupSkybox()
         applyRenderSettings(config.renderSettings)
         if (config.enableTouch) {
@@ -1823,6 +1837,10 @@ internal class SoulLinkRenderer(
         private set
 
     private fun setupSkybox() {
+        if (config.transparentBackground) {
+            skyboxSource = null
+            return
+        }
         val manager = SkyboxManager(modelViewer.engine, modelViewer.scene)
         manager.setEnvironmentLuminance(currentSkyboxEnvLuminance())
         manager.setBrightness(renderSettings.skyboxBrightness)
@@ -1894,12 +1912,12 @@ internal class SoulLinkRenderer(
     /** 恢复纯色背景（config.backgroundColor）。 */
     fun clearSkybox() {
         skyboxSource = null
-        skyboxManager?.setColor(config.backgroundColor)
+        if (!config.transparentBackground) skyboxManager?.setColor(config.backgroundColor)
     }
 
     fun setBackgroundColor(red: Float, green: Float, blue: Float) {
         skyboxSource = null
-        skyboxManager?.setColor(floatArrayOf(red, green, blue, 1f))
+        if (!config.transparentBackground) skyboxManager?.setColor(floatArrayOf(red, green, blue, 1f))
     }
 
     private fun decodePanoramaBitmap(bytes: ByteArray): Bitmap? {
