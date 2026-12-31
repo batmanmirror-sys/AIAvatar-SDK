@@ -85,7 +85,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = property("SDK_GROUP") as String
                 artifactId = "corelib"
-                version = property("SDK_VERSION") as String
+                version = System.getenv("VERSION") ?: (property("SDK_VERSION") as String)
                 pom {
                     name.set("AIAvatar corelib")
                     description.set("Filament PBR rendering core of the AIAvatar SDK")
