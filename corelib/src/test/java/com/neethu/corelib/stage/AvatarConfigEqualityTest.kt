@@ -7,7 +7,10 @@ import org.junit.Test
 class AvatarConfigEqualityTest {
     @Test
     fun `transparent background participates in config equality`() {
-        assertTrue(AvatarConfig() != AvatarConfig(transparentBackground = true))
+        val transparent = AvatarConfig(transparentBackground = true)
+        assertTrue(AvatarConfig() != transparent)
+        assertTrue(transparent == AvatarConfig(transparentBackground = true))
+        assertTrue(transparent.hashCode() == AvatarConfig(transparentBackground = true).hashCode())
     }
 
     @Test
