@@ -1067,7 +1067,7 @@ internal class SoulLinkRenderer(
         if (config.transparentBackground) {
             modelViewer.view.blendMode = View.BlendMode.TRANSLUCENT
             modelViewer.renderer.clearOptions = Renderer.ClearOptions().apply {
-                setClearColor(0.0, 0.0, 0.0, 0.0)
+                clearColor = floatArrayOf(0f, 0f, 0f, 0f)
                 clear = true
                 discard = false
             }
